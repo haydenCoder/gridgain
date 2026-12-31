@@ -713,3 +713,23 @@ export function buildMidpointJson(midpoint, {fromGrid = null, toGrid = null} = {
     }
   };
 }
+
+
+export function buildWaypointsJson(waypoints, {fromGrid = null, toGrid = null, steps = null} = {}) {
+  if (!waypoints?.ok) return { ok: false, reason: 'waypoints failed: ' + (waypoints?.reason || 'missing') };
+  return {
+    ok: true,
+    json: {
+      schema: 'gridgain.waypoints.2',
+      fromGrid,
+      toGrid,
+      steps: steps,
+      waypoints: waypoints.waypoints,
+      limitations: [
+        'Deterministic geometric references on entered values.',
+        'Great-circle interpolation between grid centers on a mean-Earth sphere.',
+        'Not a flight plan, a propagation path or an RF claim.'
+      ]
+    }
+  };
+}

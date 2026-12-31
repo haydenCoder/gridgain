@@ -366,3 +366,13 @@ pinned).
 
 `npm test` runs 111 tests (the 108 prior plus three JSON tests). Deterministic geometric
 references on entered grids only.
+
+## 3.6.0 pinned waypoints JSON
+
+The waypoints export as real JSON with schema `gridgain.waypoints.2`: both grids, the step
+count, the sampled waypoints and the honest limitation strings. A failed waypoint result
+rejects the whole export, and the JSON is stable under a stringify round trip (test
+pinned).
+
+`npm test` runs 114 tests (the 111 prior plus three JSON tests). Deterministic geometric
+references on entered grids only.
