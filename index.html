@@ -39,6 +39,22 @@ or operating authorization.</p>
   <p class="note">Mean-Earth great-circle reference on entered grids. These are geometric
   calculations, not surveyed positions or a promise that any path is workable.</p>
 </section>
+<section class="panel" id="buckets-panel" hidden>
+  <h2>Distance buckets (entered contacts)</h2>
+  <p>Paste one contact per line as <code>band,distance_km[,id]</code>. Rows without a valid
+  band and non-negative distance are skipped and counted, never coerced.</p>
+  <textarea id="bucket-input" rows="6" spellcheck="false" placeholder="20m,808.455,q1&#10;40m,1200,q2"></textarea>
+  <div class="row"><span>Valid contacts</span><output id="bucket-count"></output></div>
+  <div class="row"><span>Skipped rows</span><output id="bucket-skipped"></output></div>
+  <button id="bucket-calc" type="button">Bucket contacts</button>
+  <button id="bucket-csv" type="button" disabled>Download buckets CSV</button>
+  <table id="bucket-table" hidden>
+    <thead><tr><th>Band</th><th>From (km)</th><th>To (km)</th><th>Count</th><th>Max (km)</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="note">Deterministic bucketing of the pasted rows only. This is arithmetic on
+  entered values, not a propagation report or an operating record.</p>
+</section>
 <section class="panel" id="error" hidden>
   <p id="error-text" class="error"></p>
 </section>

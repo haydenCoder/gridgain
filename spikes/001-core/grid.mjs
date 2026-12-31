@@ -64,3 +64,37 @@ export function gridBox(grid) {
            minLat: c.lat - halfLat, maxLat: c.lat + halfLat,
            minLon: c.lon - halfLon, maxLon: c.lon + halfLon };
 }
+
+
+export function bucketContacts(contacts, options = {}) {
+  if (!Array.isArray(contacts)) return { ok: false, reason: 'contacts must be an array' };
+  const bucket = Number.isFinite(options.bucketKm) ? Math.max(1, Math.floor(options.bucketKm)) : 1000;
+  const bands = {};
+  const skipped = [];
+  for (const c of contacts) {
+    if (!c || typeof c !== 'object' || !Number.isFinite(c.distanceM) || c.distanceM < 0 ||
+        typeof c.band !== 'string' || !c.band.trim()) {
+      skipped.push(c && c.id !== undefined ? String(c.id) : '(index ' + skipped.length + ')');
+      continue;
+    }
+    const band = c.band.trim();
+    const km = c.distanceM / 1000;
+    const bucketIndex = Math.floor(km / bucket);
+    const key = band + ':' + bucketIndex;
+    if (!bands[key]) {
+      bands[key] = { band, bucketStartKm: bucketIndex * bucket, bucketEndKm: (bucketIndex + 1) * bucket, count: 0, maxDistanceKm: 0 };
+    }
+    bands[key].count += 1;
+    if (km > bands[key].maxDistanceKm) bands[key].maxDistanceKm = km;
+  }
+  const rows = Object.values(bands).sort((a, b) =>
+    a.band.localeCompare(b.band) || a.bucketStartKm - b.bucketStartKm);
+  return { ok: true, rows, skipped: skipped.length };
+}
+
+export function serializeBucketsCsv(rows) {
+  const header = 'band,bucket_start_km,bucket_end_km,count,max_distance_km';
+  const lines = rows.map(r => [r.band, r.bucketStartKm, r.bucketEndKm, r.count,
+    r.maxDistanceKm.toFixed(3)].join(','));
+  return header + '\n' + lines.join('\n') + (lines.length ? '\n' : '');
+}

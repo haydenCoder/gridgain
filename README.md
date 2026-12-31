@@ -1,6 +1,6 @@
 # Gridgain
 
-Research prototype 0.1.0. Core tests run with deterministic fixtures; the browser page is a
+Research prototype 0.2.0. Core tests run with deterministic fixtures; the browser page is a
 static app. This is not a propagation prediction, a location lookup, an operating
 authorization, or a completed ten-hour claim.
 
@@ -25,3 +25,16 @@ Grid strings are validated as 2 field letters (A-R), 2 digits, and an optional 2
 letters (A-X), case-insensitive; anything else is rejected rather than coerced. Latitudes
 must stay within plus/minus 90 and longitudes within plus/minus 180. Distances are
 great-circle references on a spherical mean Earth, not measured paths.
+
+## 0.2.0 distance-bucketed contact summary
+
+The page gains a bounded contact-bucket bench: paste one contact per line as
+`band,distance_km[,id]` and every valid row is bucketed per band into configurable kilometre
+ranges (default 1000 km, minimum 1). The accepted result reports the valid count, the skipped
+row count (invalid rows are counted, never coerced), a per-band summary table, and a real
+`gridgain-distance-buckets.csv` download whose bytes match the committed evidence fixture.
+
+`npm test` runs 11 tests: the six 0.1.0 grid tests plus five bucket tests covering default
+and custom bucket sizes, invalid-row skipping, deterministic CSV serialization with a
+header-only empty case, and non-array rejection. Deterministic arithmetic on entered values
+only - not a propagation report, operating record or location lookup.

@@ -1,4 +1,4 @@
-import { gridToLatLon, distanceBearing, gridBox } from './spikes/001-core/grid.mjs';
+import { gridToLatLon, distanceBearing, gridBox, bucketContacts, serializeBucketsCsv } from './spikes/001-core/grid.mjs';
 
 const $ = id => document.getElementById(id);
 
@@ -30,3 +30,57 @@ function calculate() {
 
 $('calc').addEventListener('click', calculate);
 calculate();
+
+
+let bucketRows = [];
+
+function parseContacts() {
+  const lines = $('bucket-input').value.split('\n').map(s => s.trim()).filter(Boolean);
+  return lines.map((line, i) => {
+    const parts = line.split(',');
+    const distanceKm = Number(parts[1]);
+    return {
+      id: parts[2] !== undefined ? parts[2].trim() : 'row' + i,
+      band: parts[0] ? parts[0].trim() : undefined,
+      distanceM: Number.isFinite(distanceKm) ? distanceKm * 1000 : NaN,
+    };
+  });
+}
+
+function renderBuckets(result) {
+  const tbody = document.querySelector('#bucket-table tbody');
+  tbody.textContent = '';
+  for (const r of result.rows) {
+    const tr = document.createElement('tr');
+    for (const v of [r.band, r.bucketStartKm, r.bucketEndKm, r.count, r.maxDistanceKm.toFixed(3)]) {
+      const td = document.createElement('td');
+      td.textContent = String(v);
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+  $('bucket-table').hidden = result.rows.length === 0;
+  $('bucket-count').textContent = String(result.rows.reduce((n, r) => n + r.count, 0));
+  $('bucket-skipped').textContent = String(result.skipped);
+  $('bucket-csv').disabled = result.rows.length === 0;
+}
+
+$('bucket-calc').addEventListener('click', () => {
+  const result = bucketContacts(parseContacts());
+  if (!result.ok) {
+    $('bucket-panel-error') && ($('bucket-panel-error').textContent = result.reason);
+    return;
+  }
+  bucketRows = result.rows;
+  renderBuckets(result);
+});
+
+$('bucket-csv').addEventListener('click', () => {
+  if (!bucketRows.length) return;
+  const blob = new Blob([serializeBucketsCsv(bucketRows)], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'gridgain-distance-buckets.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
