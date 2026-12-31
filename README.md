@@ -180,3 +180,13 @@ pinned).
 
 `npm test` runs 54 tests (the 51 prior plus three JSON tests). Deterministic arithmetic on
 entered values - not a propagation report, operating record or location lookup.
+
+## 1.6.0 grid precision relationship
+
+`gridPrecisionMatches` reports whether two entered grids describe the same cell at
+different precisions: `same` (identical strings), `contains` (the shorter is the longer's
+prefix, e.g. JN58 contains JN58gx), `contained-by`, or `none`. Case-insensitive; invalid
+grids rejected without coercion.
+
+`npm test` runs 58 tests (the 54 prior plus four precision tests). Deterministic geometric
+references on entered grids only.

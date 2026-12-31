@@ -404,3 +404,17 @@ export function buildBucketsJson(buckets, {bucketKm = 1000} = {}) {
     }
   };
 }
+
+
+export function gridPrecisionMatches(gridA, gridB) {
+  const a = gridToLatLon(gridA);
+  if (!a.ok) return { ok: false, reason: 'invalid grid A: ' + a.reason };
+  const b = gridToLatLon(gridB);
+  if (!b.ok) return { ok: false, reason: 'invalid grid B: ' + b.reason };
+  const A = String(gridA).toUpperCase();
+  const B = String(gridB).toUpperCase();
+  if (A === B) return { ok: true, matches: true, relationship: 'same' };
+  if (A.length < B.length && B.startsWith(A)) return { ok: true, matches: true, relationship: 'contains' };
+  if (B.length < A.length && A.startsWith(B)) return { ok: true, matches: true, relationship: 'contained-by' };
+  return { ok: true, matches: false, relationship: 'none' };
+}
