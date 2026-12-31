@@ -224,3 +224,27 @@ export function serializeWaypointsCsv(waypoints) {
   ].join(','));
   return header + '\n' + lines.join('\n') + (lines.length ? '\n' : '');
 }
+
+
+export function pathConsistency({matrix, waypoints, fromGrid, toGrid} = {}) {
+  if (!matrix?.ok || !Array.isArray(matrix.cells)) {
+    return { ok: false, reason: 'a matrix result is required.' };
+  }
+  if (!waypoints?.ok || !Array.isArray(waypoints.waypoints)) {
+    return { ok: false, reason: 'a waypoints result is required.' };
+  }
+  const pair = matrix.cells.find(c => c.from === String(fromGrid) && c.to === String(toGrid));
+  if (!pair) return { ok: false, reason: 'the matrix has no cell for ' + String(fromGrid) + ' -> ' + String(toGrid) + '.' };
+  let pathM = 0;
+  for (let i = 1; i < waypoints.waypoints.length; i += 1) {
+    const a = waypoints.waypoints[i - 1];
+    const b = waypoints.waypoints[i];
+    const d = distanceBearing(a.lat, a.lon, b.lat, b.lon);
+    if (!d.ok) return { ok: false, reason: 'a waypoint segment failed: ' + d.reason };
+    pathM += d.distanceM;
+  }
+  const pathLengthKm = Number((pathM / 1000).toFixed(3));
+  const consistent = Math.abs(pathLengthKm - pair.distanceKm) <= Math.max(1, pair.distanceKm * 0.02);
+  return { ok: true, pathLengthKm, matrixDistanceKm: pair.distanceKm, consistent,
+           scope: 'polyline length of the sampled great-circle path versus the direct matrix distance; coarse sampling under-measures slightly' };
+}

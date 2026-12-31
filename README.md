@@ -95,3 +95,14 @@ deterministic ordering. Wrong shapes are rejected without coercion.
 
 `npm test` runs 30 tests (the 27 prior plus three CSV tests). Deterministic geometric
 references on entered grids only.
+
+## 0.8.0 path consistency check
+
+The waypoint path now self-checks against the matrix: the polyline length of the sampled
+great-circle path must match the direct matrix distance within a 2 percent (or 1 km)
+tolerance, with the actual numbers reported. Coarse sampling under-measures slightly and
+the zero-distance case is trivially consistent; missing sub-results are rejected without
+coercion.
+
+`npm test` runs 33 tests (the 30 prior plus three consistency tests). Deterministic
+geometric references on entered grids only.
