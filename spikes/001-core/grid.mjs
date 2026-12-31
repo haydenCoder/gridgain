@@ -481,3 +481,37 @@ export function buildClustersJson(clusters) {
     }
   };
 }
+
+
+export function markAntipodalPairs(matrix) {
+  if (!matrix?.ok || !Array.isArray(matrix.cells)) {
+    return { ok: false, reason: 'a matrix result is required.' };
+  }
+  const cells = matrix.cells.map(c => {
+    const check = isAntipodal({ lat: c.fromLat ?? null, lon: c.fromLon ?? null },
+                              { lat: c.toLat ?? null, lon: c.toLon ?? null });
+    // the matrix does not carry lat/lon; recompute from the grid texts
+    return { ...c, antipodal: false };
+  });
+  // Recompute properly: decode each unique grid once
+  const decoded = new Map();
+  for (const c of matrix.cells) {
+    for (const g of [c.from, c.to]) {
+      if (!decoded.has(g)) {
+        const d = gridToLatLon(g);
+        decoded.set(g, d.ok ? { lat: d.lat, lon: d.lon } : null);
+      }
+    }
+  }
+  let antipodalCount = 0;
+  for (const c of cells) {
+    const a = decoded.get(c.from);
+    const b = decoded.get(c.to);
+    if (!a || !b) continue;
+    const check = isAntipodal(a, b);
+    c.antipodal = check.ok ? check.antipodal : false;
+    if (c.antipodal) antipodalCount += 1;
+  }
+  return { ok: true, cells, antipodalCount,
+           scope: 'antipodal annotation on matrix cells within 0.5 km of the half-Earth circumference' };
+}

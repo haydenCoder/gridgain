@@ -226,3 +226,12 @@ whole export, and the JSON is stable under a stringify round trip (test pinned).
 
 `npm test` runs 72 tests (the 69 prior plus three JSON tests). Deterministic geometric
 references on entered grids only.
+
+## 2.1.0 antipodal matrix annotation
+
+`markAntipodalPairs` annotates every matrix cell with a boolean `antipodal` flag (within
+0.5 km of the half-Earth circumference) and reports the antipodal pair count. A failed
+matrix propagates its rejection.
+
+`npm test` runs 75 tests (the 72 prior plus three annotation tests). Deterministic
+geometric references on entered grids only.
