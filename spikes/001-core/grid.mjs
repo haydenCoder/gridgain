@@ -775,3 +775,21 @@ export function buildAzimuthJson(cells) {
     }
   };
 }
+
+
+export function buildClusterNoonJson(noon) {
+  if (!noon?.ok) return { ok: false, reason: 'noon elevations failed: ' + (noon?.reason || 'missing') };
+  return {
+    ok: true,
+    json: {
+      schema: 'gridgain.cluster-noon.1',
+      utcDate: noon.utcDate,
+      rows: noon.rows,
+      limitations: [
+        'Deterministic geometric references on entered values.',
+        'Low-precision solar elevation of each cluster first member at noon UTC.',
+        'No RF, location lookup or authorization claim.'
+      ]
+    }
+  };
+}

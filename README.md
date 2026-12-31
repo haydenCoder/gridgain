@@ -403,3 +403,13 @@ input is rejected and the JSON is stable under a stringify round trip (test pinn
 
 `npm test` runs 123 tests (the 120 prior plus three JSON tests). Deterministic geometric
 references on entered grids only.
+
+## 4.0.0 pinned cluster-noon JSON
+
+The cluster noon elevations export as real JSON with schema `gridgain.cluster-noon.1`: the
+UTC date, the per-cluster first-member elevation rows and the honest limitation strings. A
+failed elevations result rejects the whole export, and the JSON is stable under a
+stringify round trip (test pinned).
+
+`npm test` runs 126 tests (the 123 prior plus three JSON tests). Deterministic geometric
+references on entered grids only.
