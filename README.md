@@ -1,6 +1,6 @@
 # Gridgain
 
-Research prototype 4.1.0. Core tests run with deterministic fixtures; the browser page is a
+Research prototype 4.2.0. Core tests run with deterministic fixtures; the browser page is a
 static app. This is not a propagation prediction, a location lookup, an operating
 authorization, or a completed ten-hour claim.
 
@@ -424,3 +424,12 @@ now synchronized.
 
 `npm test` runs 128 tests (the 126 prior plus two deploy/page tests). Deterministic
 geometric references on entered grids only.
+
+## 4.2.0 committed contact fixture
+
+`samples/demo-contacts.csv` ships a committed three-row contact fixture (20m/40m/2m) and a
+test pins that it buckets deterministically with zero skipped rows and the exact
+machine-derived 20m row values, so the page demo and the test suite share one source.
+
+`npm test` runs 129 tests (the 128 prior plus one fixture test). Deterministic geometric
+references on entered grids only.
