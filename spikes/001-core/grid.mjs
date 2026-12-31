@@ -693,3 +693,23 @@ export function gridMidpoint(gridA, gridB) {
   return { ok: true, lat: Number(lat.toFixed(6)), lon: Number(lon.toFixed(6)),
            scope: 'great-circle midpoint between the two entered grid centers on a mean-Earth sphere' };
 }
+
+
+export function buildMidpointJson(midpoint, {fromGrid = null, toGrid = null} = {}) {
+  if (!midpoint?.ok) return { ok: false, reason: 'midpoint failed: ' + (midpoint?.reason || 'missing') };
+  return {
+    ok: true,
+    json: {
+      schema: 'gridgain.midpoint.1',
+      fromGrid: fromGrid,
+      toGrid: toGrid,
+      lat: midpoint.lat,
+      lon: midpoint.lon,
+      limitations: [
+        'Deterministic geometric references on entered values.',
+        'Great-circle midpoint between grid centers on a mean-Earth sphere.',
+        'Not a location lookup, an operating authorization or an RF claim.'
+      ]
+    }
+  };
+}

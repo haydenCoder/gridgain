@@ -356,3 +356,13 @@ coercion.
 
 `npm test` runs 108 tests (the 105 prior plus three midpoint tests). Deterministic
 geometric references on entered grids only.
+
+## 3.5.0 pinned midpoint JSON
+
+The midpoint exports as real JSON with schema `gridgain.midpoint.1`: both entered grids,
+the computed latitude and longitude, and the honest limitation strings. A failed midpoint
+rejects the whole export, and the JSON is stable under a stringify round trip (test
+pinned).
+
+`npm test` runs 111 tests (the 108 prior plus three JSON tests). Deterministic geometric
+references on entered grids only.
