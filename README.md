@@ -280,3 +280,13 @@ references on entered grids only.
 
 `npm test` runs 89 tests (the 87 prior plus two resolution tests). Deterministic geometric
 references on entered grids only.
+
+## 2.7.0 full analysis JSON
+
+`buildFullAnalysisJson` composes the annotated matrix, the contact buckets and the grid
+list into one export at schema `gridgain.full.2` with the honest limitation strings. Failed
+sub-results propagate without coercion, and the JSON is stable under a stringify round trip
+(test pinned).
+
+`npm test` runs 92 tests (the 89 prior plus three full-analysis tests). Deterministic
+geometric references on entered grids only.

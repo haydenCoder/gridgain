@@ -587,3 +587,27 @@ export function gridResolutionLabel(grid) {
   return { ok: true, label, charLength: len,
            scope: 'resolution label from the validated grid string length' };
 }
+
+
+export function buildFullAnalysisJson({grids, marked, buckets} = {}) {
+  if (!Array.isArray(grids) || grids.length === 0) {
+    return { ok: false, reason: 'grids must be a non-empty array.' };
+  }
+  if (!marked?.ok) return { ok: false, reason: 'marked matrix failed: ' + (marked?.reason || 'missing') };
+  if (!buckets?.ok) return { ok: false, reason: 'buckets failed: ' + (buckets?.reason || 'missing') };
+  return {
+    ok: true,
+    json: {
+      schema: 'gridgain.full.2',
+      grids,
+      matrix: { cells: marked.cells },
+      buckets: { rows: buckets.rows, skipped: buckets.skipped },
+      antipodalCount: marked.antipodalCount,
+      limitations: [
+        'Deterministic geometric references on entered values.',
+        'Mean-Earth great-circle references, not a propagation prediction or route plan.',
+        'Grid centers, not station locations; no RF, location lookup or authorization claim.'
+      ]
+    }
+  };
+}
