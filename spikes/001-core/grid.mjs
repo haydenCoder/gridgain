@@ -338,3 +338,50 @@ export function solarPosition({lat, lon, utcDate, utcMinutes} = {}) {
            method: SOLAR_APPROX,
            scope: 'low-precision solar elevation/azimuth reference at the entered point and minute' };
 }
+
+
+export function sunriseSunsetMinutes({lat, lon, utcDate} = {}) {
+  if (!Number.isFinite(lat) || Math.abs(lat) > 90) {
+    return { ok: false, reason: 'lat must be finite within plus/minus 90.' };
+  }
+  if (!Number.isFinite(lon) || Math.abs(lon) > 180) {
+    return { ok: false, reason: 'lon must be finite within plus/minus 180.' };
+  }
+  if (typeof utcDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(utcDate)) {
+    return { ok: false, reason: 'utcDate must be YYYY-MM-DD.' };
+  }
+  const elevationAt = m => solarPosition({ lat, lon, utcDate, utcMinutes: m });
+  const start = elevationAt(0);
+  if (!start.ok) return start;
+  // explicit polar states: sun never crosses the horizon
+  const elevations = [];
+  for (let m = 0; m < 1440; m += 30) elevations.push(elevationAt(m).solarElevationDeg);
+  if (elevations.every(e => e > 0)) {
+    return { ok: true, state: 'polar day', sunriseMinutes: null, sunsetMinutes: null };
+  }
+  if (elevations.every(e => e < 0)) {
+    return { ok: true, state: 'polar night', sunriseMinutes: null, sunsetMinutes: null };
+  }
+  const cross = (m0, m1) => {
+    // binary search the horizon crossing between m0 and m1 (sign change of elevation)
+    let lo = m0, hi = m1;
+    const eLo = elevationAt(lo).solarElevationDeg;
+    for (let i = 0; i < 20; i += 1) {
+      const mid = Math.round((lo + hi) / 2);
+      const eMid = elevationAt(mid).solarElevationDeg;
+      if (Math.sign(eMid) === Math.sign(eLo)) { lo = mid; }
+      else { hi = mid; }
+    }
+    return Math.round((lo + hi) / 2);
+  };
+  let sunrise = null, sunset = null;
+  let prev = elevationAt(0).solarElevationDeg;
+  for (let m = 1; m <= 1440; m += 1) {
+    const e = m === 1440 ? prev : elevationAt(m).solarElevationDeg;
+    if (prev <= 0 && e > 0 && sunrise === null) sunrise = cross(m - 1, m);
+    if (prev > 0 && e <= 0 && sunset === null) sunset = cross(m - 1, m);
+    if (m < 1440) prev = e;
+  }
+  return { ok: true, state: 'normal', sunriseMinutes: sunrise, sunsetMinutes: sunset,
+           scope: 'low-precision sunrise/sunset on the entered date; no refraction or equation of time' };
+}

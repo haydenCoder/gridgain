@@ -159,3 +159,14 @@ elevation, azimuth due south), a low winter sun at 50 N, and bounded input valid
 
 `npm test` runs 47 tests (the 44 prior plus three solar tests). Deterministic solar
 references on entered values - not a propagation forecast or an operating authorization.
+
+## 1.4.0 sunrise and sunset minutes
+
+`sunriseSunsetMinutes` finds the horizon crossings on the entered date by binary search
+over the same low-precision solar model: explicit `polar day` / `polar night` states where
+the sun never crosses the horizon, machine-pinned Munich January values (sunrise 435 =
+07:15 UTC, sunset 921 = 15:21 UTC under this model), near-6/18 UTC at the equator on the
+equinox, and bounded input validation.
+
+`npm test` runs 51 tests (the 47 prior plus four sunrise tests). Deterministic solar
+references on entered values - not a propagation forecast or an operating authorization.
