@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gridgain — Maidenhead arithmetic bench</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<p class="eyebrow">LOCAL ARITHMETIC / PROTOTYPE 0.1</p>
+<h1>Gridgain</h1>
+<p>Grid-square encode/decode, great-circle distance and bearing, and cell bounding boxes —
+computed locally. Geometric reference only; not a propagation prediction, location lookup
+or operating authorization.</p>
+</header>
+<main>
+<section class="panel">
+  <h2>Grid A</h2>
+  <label>Grid square (4 or 6 characters)
+    <input id="grid-a" value="JN58gx" autocomplete="off" spellcheck="false">
+  </label>
+  <h2>Grid B</h2>
+  <label>Grid square (4 or 6 characters)
+    <input id="grid-b" value="IO91wm" autocomplete="off" spellcheck="false">
+  </label>
+  <button id="calc" type="button">Calculate</button>
+</section>
+<section class="panel" id="results" hidden>
+  <h2>Decoded centers</h2>
+  <div class="row"><span>Grid A center</span><output id="center-a"></output></div>
+  <div class="row"><span>Grid B center</span><output id="center-b"></output></div>
+  <h2>Path</h2>
+  <div class="row"><span>Great-circle distance</span><output id="dist"></output></div>
+  <div class="row"><span>Initial bearing</span><output id="bearing"></output></div>
+  <h2>Grid A box</h2>
+  <div class="row"><span>Latitude range</span><output id="box-lat"></output></div>
+  <div class="row"><span>Longitude range</span><output id="box-lon"></output></div>
+  <p class="note">Mean-Earth great-circle reference on entered grids. These are geometric
+  calculations, not surveyed positions or a promise that any path is workable.</p>
+</section>
+<section class="panel" id="error" hidden>
+  <p id="error-text" class="error"></p>
+</section>
+</main>
+<footer><p>Gridgain 0.1.0 — everything stays on this machine.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
