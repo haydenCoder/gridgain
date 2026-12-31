@@ -154,3 +154,25 @@ export function buildAnalysisJson({grids, matrix, buckets} = {}) {
     }
   };
 }
+
+
+export function boxesForGrids(grids) {
+  if (!Array.isArray(grids) || grids.length === 0) {
+    return { ok: false, reason: 'grids must be a non-empty array.' };
+  }
+  const boxes = [];
+  for (const g of grids) {
+    const b = gridBox(g);
+    if (!b.ok) return { ok: false, reason: 'invalid grid ' + String(g) + ': ' + b.reason };
+    boxes.push({ grid: String(g), minLat: b.minLat, maxLat: b.maxLat, minLon: b.minLon, maxLon: b.maxLon });
+  }
+  return { ok: true, boxes };
+}
+
+export function serializeBoxesCsv(boxes) {
+  if (!Array.isArray(boxes)) throw new TypeError('boxes are required.');
+  const header = 'grid,min_lat,max_lat,min_lon,max_lon';
+  const lines = boxes.map(b => [b.grid, b.minLat.toFixed(6), b.maxLat.toFixed(6),
+    b.minLon.toFixed(6), b.maxLon.toFixed(6)].join(','));
+  return header + '\n' + lines.join('\n') + (lines.length ? '\n' : '');
+}

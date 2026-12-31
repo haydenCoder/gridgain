@@ -1,4 +1,4 @@
-import { gridToLatLon, distanceBearing, gridBox, bucketContacts, serializeBucketsCsv, gridMatrix, serializeMatrixCsv, buildAnalysisJson } from './spikes/001-core/grid.mjs';
+import { gridToLatLon, distanceBearing, gridBox, bucketContacts, serializeBucketsCsv, gridMatrix, serializeMatrixCsv, buildAnalysisJson, boxesForGrids, serializeBoxesCsv } from './spikes/001-core/grid.mjs';
 
 const $ = id => document.getElementById(id);
 
@@ -116,6 +116,15 @@ $('matrix-calc').addEventListener('click', () => {
   if (analysis.ok) {
     lastJson = analysis.json;
     $('export-json').disabled = false;
+  }
+  const boxes = boxesForGrids(grids);
+  if (boxes.ok) {
+    const blob = new Blob([serializeBoxesCsv(boxes.boxes)], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'gridgain-grid-boxes.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
   }
 });
 

@@ -63,3 +63,14 @@ pinned).
 `npm test` runs 19 tests (the 16 prior plus three JSON tests: schema and content, failure
 propagation, and round-trip stability). Deterministic geometric references on entered
 grids only.
+
+## 0.5.0 grid boxes CSV export
+
+A successful matrix calculation also offers a real `gridgain-grid-boxes.csv` download with
+the bounded lat/lon box of every entered grid (center plus half-cell margins, the same
+machine-derived invariants as the 0.1.0 box test). Any invalid grid rejects the whole set
+without coercion.
+
+`npm test` runs 23 tests (the 19 prior plus four boxes tests: exact margins, invalid-grid
+rejection, the CSV contract and empty/non-array rejection). Deterministic geometric
+references on entered grids only.
