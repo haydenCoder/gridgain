@@ -346,3 +346,13 @@ clusters or dates propagate their rejection.
 
 `npm test` runs 105 tests (the 103 prior plus two cluster-noon tests). Deterministic solar
 references on entered values.
+
+## 3.4.0 grid-pair midpoint
+
+`gridMidpoint` computes the great-circle midpoint between two entered grid centers
+(machine-pinned: JN58gx-IO91wm is 50.372075 N, 5.351002 E, matching the 0.6.0 waypoint
+value). Identical grids give their own center; invalid grids are rejected without
+coercion.
+
+`npm test` runs 108 tests (the 105 prior plus three midpoint tests). Deterministic
+geometric references on entered grids only.

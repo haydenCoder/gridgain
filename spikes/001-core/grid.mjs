@@ -676,3 +676,20 @@ export function clusterNoonElevations(clusters, utcDate) {
   return { ok: true, rows, utcDate,
            scope: 'noon-UTC solar elevation of the first member grid of each cluster' };
 }
+
+
+export function gridMidpoint(gridA, gridB) {
+  const a = gridToLatLon(gridA);
+  if (!a.ok) return { ok: false, reason: 'invalid grid A: ' + a.reason };
+  const b = gridToLatLon(gridB);
+  if (!b.ok) return { ok: false, reason: 'invalid grid B: ' + b.reason };
+  const lat1 = a.lat * Math.PI / 180, lon1 = a.lon * Math.PI / 180;
+  const lat2 = b.lat * Math.PI / 180, lon2 = b.lon * Math.PI / 180;
+  const bx = Math.cos(lat2) * Math.cos(lon2 - lon1);
+  const by = Math.cos(lat2) * Math.sin(lon2 - lon1);
+  const lat = Math.atan2(Math.sin(lat1) + Math.sin(lat2),
+    Math.sqrt((Math.cos(lat1) + bx) ** 2 + by * by)) * 180 / Math.PI;
+  const lon = (lon1 + Math.atan2(by, Math.cos(lat1) + bx)) * 180 / Math.PI;
+  return { ok: true, lat: Number(lat.toFixed(6)), lon: Number(lon.toFixed(6)),
+           scope: 'great-circle midpoint between the two entered grid centers on a mean-Earth sphere' };
+}
