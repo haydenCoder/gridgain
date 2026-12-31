@@ -38,3 +38,16 @@ row count (invalid rows are counted, never coerced), a per-band summary table, a
 and custom bucket sizes, invalid-row skipping, deterministic CSV serialization with a
 header-only empty case, and non-array rejection. Deterministic arithmetic on entered values
 only - not a propagation report, operating record or location lookup.
+
+## 0.3.0 ordered-pair distance matrix
+
+The bench gains a distance matrix: enter one grid per line and every ordered pair of
+entered grid centers gets its machine-computed great-circle distance and initial bearing,
+with a real `gridgain-distance-matrix.csv` download whose bytes match the committed
+evidence fixture. Any invalid grid rejects the whole matrix without coercion, and the
+diagonal is exactly zero.
+
+`npm test` runs 16 tests (the eleven 0.1.0/0.2.0 tests plus five matrix tests: symmetry,
+the machine-pinned JN58gx-IO91wm pair value, invalid-grid rejection, the CSV contract and
+single-grid/empty input handling). Deterministic geometric references on entered grids only
+- not a propagation prediction or route plan.

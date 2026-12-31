@@ -98,3 +98,36 @@ export function serializeBucketsCsv(rows) {
     r.maxDistanceKm.toFixed(3)].join(','));
   return header + '\n' + lines.join('\n') + (lines.length ? '\n' : '');
 }
+
+
+export function gridMatrix(grids) {
+  if (!Array.isArray(grids) || grids.length === 0) {
+    return { ok: false, reason: 'grids must be a non-empty array.' };
+  }
+  const decoded = [];
+  for (const g of grids) {
+    const d = gridToLatLon(g);
+    if (!d.ok) return { ok: false, reason: 'invalid grid ' + String(g) + ': ' + d.reason };
+    decoded.push({ text: String(g), lat: d.lat, lon: d.lon });
+  }
+  const cells = [];
+  for (const a of decoded) {
+    for (const b of decoded) {
+      const d = distanceBearing(a.lat, a.lon, b.lat, b.lon);
+      cells.push({
+        from: a.text,
+        to: b.text,
+        distanceKm: Number((d.distanceM / 1000).toFixed(3)),
+        bearingDeg: Number(d.bearingDeg.toFixed(3))
+      });
+    }
+  }
+  return { ok: true, cells };
+}
+
+export function serializeMatrixCsv(cells) {
+  if (!Array.isArray(cells)) throw new TypeError('matrix cells are required.');
+  const header = 'from_grid,to_grid,distance_km,bearing_deg';
+  const lines = cells.map(c => [c.from, c.to, c.distanceKm.toFixed(3), c.bearingDeg.toFixed(3)].join(','));
+  return header + '\n' + lines.join('\n') + (lines.length ? '\n' : '');
+}

@@ -1,4 +1,4 @@
-import { gridToLatLon, distanceBearing, gridBox, bucketContacts, serializeBucketsCsv } from './spikes/001-core/grid.mjs';
+import { gridToLatLon, distanceBearing, gridBox, bucketContacts, serializeBucketsCsv, gridMatrix, serializeMatrixCsv } from './spikes/001-core/grid.mjs';
 
 const $ = id => document.getElementById(id);
 
@@ -81,6 +81,44 @@ $('bucket-csv').addEventListener('click', () => {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'gridgain-distance-buckets.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+
+let matrixCells = [];
+
+$('matrix-calc').addEventListener('click', () => {
+  const grids = $('matrix-input').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const result = gridMatrix(grids);
+  if (!result.ok) {
+    $('error').hidden = false;
+    $('error-text').textContent = result.reason;
+    return;
+  }
+  $('error').hidden = true;
+  matrixCells = result.cells;
+  const tbody = document.querySelector('#matrix-table tbody');
+  tbody.textContent = '';
+  for (const c of result.cells) {
+    const tr = document.createElement('tr');
+    for (const v of [c.from, c.to, c.distanceKm.toFixed(3), c.bearingDeg.toFixed(3)]) {
+      const td = document.createElement('td');
+      td.textContent = String(v);
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+  $('matrix-table').hidden = false;
+  $('matrix-csv').disabled = false;
+});
+
+$('matrix-csv').addEventListener('click', () => {
+  if (!matrixCells.length) return;
+  const blob = new Blob([serializeMatrixCsv(matrixCells)], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'gridgain-distance-matrix.csv';
   a.click();
   URL.revokeObjectURL(a.href);
 });

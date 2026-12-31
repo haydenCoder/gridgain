@@ -55,6 +55,21 @@ or operating authorization.</p>
   <p class="note">Deterministic bucketing of the pasted rows only. This is arithmetic on
   entered values, not a propagation report or an operating record.</p>
 </section>
+
+<section class="panel" id="matrix-panel" hidden>
+  <h2>Distance matrix</h2>
+  <p>Enter one grid per line (2-3 grids max keeps the table readable; the core accepts any
+  non-empty set). Every ordered pair gets its machine-computed distance and bearing.</p>
+  <textarea id="matrix-input" rows="4" spellcheck="false" placeholder="JN58gx&#10;IO91wm"></textarea>
+  <button id="matrix-calc" type="button">Build matrix</button>
+  <button id="matrix-csv" type="button" disabled>Download matrix CSV</button>
+  <table id="matrix-table" hidden>
+    <thead><tr><th>From</th><th>To</th><th>Distance (km)</th><th>Bearing (deg)</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="note">Mean-Earth great-circle references between entered grid centers. Not a
+  propagation prediction or a route plan.</p>
+</section>
 <section class="panel" id="error" hidden>
   <p id="error-text" class="error"></p>
 </section>
