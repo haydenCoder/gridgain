@@ -170,3 +170,13 @@ equinox, and bounded input validation.
 
 `npm test` runs 51 tests (the 47 prior plus four sunrise tests). Deterministic solar
 references on entered values - not a propagation forecast or an operating authorization.
+
+## 1.5.0 pinned buckets JSON
+
+The contact buckets export as real JSON with schema `gridgain.buckets.1`: the bucket size,
+the summary rows, the skipped-row count and the honest limitation strings. A failed buckets
+result rejects the whole export, and the JSON is stable under a stringify round trip (test
+pinned).
+
+`npm test` runs 54 tests (the 51 prior plus three JSON tests). Deterministic arithmetic on
+entered values - not a propagation report, operating record or location lookup.

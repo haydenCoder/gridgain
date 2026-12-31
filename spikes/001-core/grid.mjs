@@ -385,3 +385,22 @@ export function sunriseSunsetMinutes({lat, lon, utcDate} = {}) {
   return { ok: true, state: 'normal', sunriseMinutes: sunrise, sunsetMinutes: sunset,
            scope: 'low-precision sunrise/sunset on the entered date; no refraction or equation of time' };
 }
+
+
+export function buildBucketsJson(buckets, {bucketKm = 1000} = {}) {
+  if (!buckets?.ok) return { ok: false, reason: 'buckets result failed: ' + (buckets?.reason || 'missing') };
+  return {
+    ok: true,
+    json: {
+      schema: 'gridgain.buckets.1',
+      bucketKm: Number.isFinite(bucketKm) ? bucketKm : 1000,
+      rows: buckets.rows,
+      skipped: buckets.skipped,
+      limitations: [
+        'Deterministic arithmetic on entered values.',
+        'Not a propagation report, operating record or location lookup.',
+        'Bands and distances come only from the entered contact rows.'
+      ]
+    }
+  };
+}
