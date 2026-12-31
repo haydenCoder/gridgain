@@ -431,3 +431,23 @@ export function gridCellAreaKm2(grid) {
   return { ok: true, areaKm2: Number(area.toFixed(3)),
            scope: 'exact spherical-trapezoid area of the entered grid cell on a mean-Earth sphere' };
 }
+
+
+export function clusterGrids(grids) {
+  if (!Array.isArray(grids) || grids.length === 0) {
+    return { ok: false, reason: 'grids must be a non-empty array.' };
+  }
+  const clusters = new Map();
+  for (const g of grids) {
+    const d = gridToLatLon(g);
+    if (!d.ok) return { ok: false, reason: 'invalid grid ' + String(g) + ': ' + d.reason };
+    const square = String(g).toUpperCase().slice(0, 4);
+    if (!clusters.has(square)) clusters.set(square, []);
+    clusters.get(square).push(String(g));
+  }
+  const rows = Array.from(clusters.entries())
+    .map(([square, members]) => ({ square, members }))
+    .sort((a, b) => a.square.localeCompare(b.square));
+  return { ok: true, clusters: rows,
+           scope: 'grids grouped by their 4-character square prefix, case-insensitive' };
+}

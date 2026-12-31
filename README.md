@@ -199,3 +199,12 @@ km2, JN58gx is 28.178 km2). Invalid grids are rejected without coercion.
 
 `npm test` runs 62 tests (the 58 prior plus four area tests). Deterministic geometric
 references on entered grids only.
+
+## 1.8.0 grid clustering
+
+`clusterGrids` groups entered grids by their case-insensitive 4-character square prefix,
+with clusters sorted by square name and members in entry order; invalid grids or an empty
+set are rejected without coercion.
+
+`npm test` runs 66 tests (the 62 prior plus four cluster tests). Deterministic geometric
+references on entered grids only.
