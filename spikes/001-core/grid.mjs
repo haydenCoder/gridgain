@@ -105,11 +105,20 @@ export function gridMatrix(grids) {
     return { ok: false, reason: 'grids must be a non-empty array.' };
   }
   const decoded = [];
+  const seen = new Map();
+  let duplicatesRemoved = 0;
   for (const g of grids) {
     const d = gridToLatLon(g);
     if (!d.ok) return { ok: false, reason: 'invalid grid ' + String(g) + ': ' + d.reason };
+    const key = String(g).toUpperCase();
+    if (seen.has(key)) {
+      duplicatesRemoved += 1;
+      continue;
+    }
+    seen.set(key, true);
     decoded.push({ text: String(g), lat: d.lat, lon: d.lon });
   }
+  if (decoded.length === 0) return { ok: false, reason: 'no unique grids remain after deduplication.' };
   const cells = [];
   for (const a of decoded) {
     for (const b of decoded) {
@@ -123,7 +132,7 @@ export function gridMatrix(grids) {
       });
     }
   }
-  return { ok: true, cells };
+  return { ok: true, cells, grids: decoded.map(x => x.text), duplicatesRemoved };
 }
 
 export function serializeMatrixCsv(cells) {

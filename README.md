@@ -127,3 +127,12 @@ that explicitly). `isAntipodal` detects pairs within 0.5 km of the half-Earth ci
 
 `npm test` runs 37 tests (the 33 prior plus four azimuth/antipodal tests). Deterministic
 geometric references on entered grids only - not a flight plan or propagation path.
+
+## 1.1.0 case-insensitive matrix dedup
+
+The distance matrix now collapses case-insensitive duplicate grids before building cells,
+preserving the first spelling and reporting how many duplicates were removed in the
+result. A set that collapses to nothing is rejected explicitly.
+
+`npm test` runs 40 tests (the 37 prior plus three dedup tests). Deterministic geometric
+references on entered grids only.
