@@ -741,3 +741,20 @@ export function kmToStatuteMiles(km) {
   if (!Number.isFinite(v)) return null;
   return v / 1.609344;
 }
+
+
+export function buildBoxesJson(boxes) {
+  if (!boxes?.ok) return { ok: false, reason: 'boxes failed: ' + (boxes?.reason || 'missing') };
+  return {
+    ok: true,
+    json: {
+      schema: 'gridgain.boxes.1',
+      boxes: boxes.boxes,
+      limitations: [
+        'Deterministic geometric references on entered values.',
+        'Closed lat/lon cell bounds around the grid centers.',
+        'Not a location lookup, an operating authorization or an RF claim.'
+      ]
+    }
+  };
+}

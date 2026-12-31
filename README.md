@@ -385,3 +385,12 @@ rejects non-finite input with null. The JN58gx-IO91wm pair is machine-pinned at 
 
 `npm test` runs 117 tests (the 114 prior plus three conversion tests). Deterministic
 geometric references on entered grids only.
+
+## 3.8.0 pinned boxes JSON
+
+The grid boxes export as real JSON with schema `gridgain.boxes.1`: the bounded lat/lon
+boxes and the honest limitation strings. A failed boxes result rejects the whole export,
+and the JSON is stable under a stringify round trip (test pinned).
+
+`npm test` runs 120 tests (the 117 prior plus three JSON tests). Deterministic geometric
+references on entered grids only.
