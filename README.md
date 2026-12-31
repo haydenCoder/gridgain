@@ -136,3 +136,15 @@ result. A set that collapses to nothing is rejected explicitly.
 
 `npm test` runs 40 tests (the 37 prior plus three dedup tests). Deterministic geometric
 references on entered grids only.
+
+## 1.2.0 grid-cell overlap check
+
+`gridBoxesOverlap` reports whether two entered grid cells overlap as closed rectangles
+(including shared edges), and whether they merely touch (edge or corner contact with no
+area overlap). The test caught a genuine float-epsilon defect - a shared edge at exactly
+49 degrees failed the closed-rectangle test by 7e-15 - fixed with an explicit epsilon in
+both the overlap and touch semantics. Invalid grids are rejected without coercion.
+
+`npm test` runs 44 tests (the 40 prior plus four overlap tests: edge-sharing cells, distant
+grids, identical grids and invalid-grid rejection). Deterministic geometric references on
+entered grids only.

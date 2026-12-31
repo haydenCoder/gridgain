@@ -278,3 +278,23 @@ export function isAntipodal(a, b) {
   return { ok: true, antipodal: Math.abs(d.distanceM / 1000 - halfEarthKm) < 0.5,
            distanceKm: Number((d.distanceM / 1000).toFixed(3)) };
 }
+
+
+export function gridBoxesOverlap(gridA, gridB) {
+  const a = gridBox(gridA);
+  if (!a.ok) return { ok: false, reason: 'invalid grid A: ' + a.reason };
+  const b = gridBox(gridB);
+  if (!b.ok) return { ok: false, reason: 'invalid grid B: ' + b.reason };
+  const EPS = 1e-9;
+  const overlapLat = a.minLat <= b.maxLat + EPS && b.minLat <= a.maxLat + EPS;
+  const overlapLon = a.minLon <= b.maxLon + EPS && b.minLon <= a.maxLon + EPS;
+  const overlap = overlapLat && overlapLon;
+  const touchesLat = Math.abs(a.minLat - b.maxLat) < EPS || Math.abs(b.minLat - a.maxLat) < EPS;
+  const touchesLon = Math.abs(a.minLon - b.maxLon) < EPS || Math.abs(b.minLon - a.maxLon) < EPS;
+  // touchOnly: the rectangles meet only at an edge or corner, with no area overlap
+  const areaOverlapLat = a.minLat + EPS < b.maxLat && b.minLat + EPS < a.maxLat;
+  const areaOverlapLon = a.minLon + EPS < b.maxLon && b.minLon + EPS < a.maxLon;
+  const touchOnly = overlap && !(areaOverlapLat && areaOverlapLon);
+  return { ok: true, overlap, touchOnly,
+           scope: 'closed-rectangle overlap of the two grid cells including shared edges' };
+}
