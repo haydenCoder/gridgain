@@ -1,6 +1,6 @@
 # Gridgain
 
-Research prototype 4.2.0. Core tests run with deterministic fixtures; the browser page is a
+Research prototype 4.3.0. Core tests run with deterministic fixtures; the browser page is a
 static app. This is not a propagation prediction, a location lookup, an operating
 authorization, or a completed ten-hour claim.
 
@@ -433,3 +433,13 @@ machine-derived 20m row values, so the page demo and the test suite share one so
 
 `npm test` runs 129 tests (the 128 prior plus one fixture test). Deterministic geometric
 references on entered grids only.
+
+## 4.3.0 distance ranking
+
+`rankPairsByDistance` sorts the distinct ordered grid pairs by ascending great-circle
+distance with 16-point compass labels, and `buildRankingJson` pins the ranked export at
+schema `gridgain.ranking.1` with the honest limitation strings. A failed matrix propagates
+its rejection.
+
+`npm test` runs 132 tests (the 129 prior plus three ranking tests). Deterministic
+geometric references on entered grids only.

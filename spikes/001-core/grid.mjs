@@ -793,3 +793,31 @@ export function buildClusterNoonJson(noon) {
     }
   };
 }
+
+
+export function rankPairsByDistance(matrix) {
+  if (!matrix?.ok || !Array.isArray(matrix.cells)) {
+    return { ok: false, reason: 'a matrix result is required.' };
+  }
+  const pairs = matrix.cells
+    .filter(c => c.from !== c.to)
+    .map(c => ({ ...c, compassPoint: compassPoint(c.bearingDeg) }))
+    .sort((a, b) => a.distanceKm - b.distanceKm);
+  return { ok: true, pairs, scope: 'distinct grid pairs ranked by ascending distance with compass labels' };
+}
+
+export function buildRankingJson(ranking) {
+  if (!ranking?.ok) return { ok: false, reason: 'ranking failed: ' + (ranking?.reason || 'missing') };
+  return {
+    ok: true,
+    json: {
+      schema: 'gridgain.ranking.1',
+      pairs: ranking.pairs,
+      limitations: [
+        'Deterministic geometric references on entered values.',
+        'Distinct ordered pairs ranked by ascending great-circle distance.',
+        'Not a propagation path, a flight plan or an RF claim.'
+      ]
+    }
+  };
+}
