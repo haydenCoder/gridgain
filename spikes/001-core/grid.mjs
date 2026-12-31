@@ -129,6 +129,7 @@ export function gridMatrix(grids) {
         to: b.text,
         distanceKm,
         distanceNm: Number((distanceKm / 1.852).toFixed(3)),
+        distanceMi: Number((distanceKm / 1.609344).toFixed(3)),
         bearingDeg: Number(d.bearingDeg.toFixed(3)),
         reverseBearingDeg: Number(((d.bearingDeg + 180) % 360).toFixed(3))
       });
@@ -732,4 +733,11 @@ export function buildWaypointsJson(waypoints, {fromGrid = null, toGrid = null, s
       ]
     }
   };
+}
+
+
+export function kmToStatuteMiles(km) {
+  const v = Number(km);
+  if (!Number.isFinite(v)) return null;
+  return v / 1.609344;
 }

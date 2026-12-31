@@ -376,3 +376,12 @@ pinned).
 
 `npm test` runs 114 tests (the 111 prior plus three JSON tests). Deterministic geometric
 references on entered grids only.
+
+## 3.7.0 statute miles in the matrix
+
+Every matrix cell now also carries `distanceMi` (kilometres divided by the exact
+1.609344 km/mi definition), with a tested standalone `kmToStatuteMiles` conversion that
+rejects non-finite input with null. The JN58gx-IO91wm pair is machine-pinned at 502.351 mi.
+
+`npm test` runs 117 tests (the 114 prior plus three conversion tests). Deterministic
+geometric references on entered grids only.
