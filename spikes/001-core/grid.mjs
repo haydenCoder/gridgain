@@ -118,7 +118,8 @@ export function gridMatrix(grids) {
         from: a.text,
         to: b.text,
         distanceKm: Number((d.distanceM / 1000).toFixed(3)),
-        bearingDeg: Number(d.bearingDeg.toFixed(3))
+        bearingDeg: Number(d.bearingDeg.toFixed(3)),
+        reverseBearingDeg: Number(((d.bearingDeg + 180) % 360).toFixed(3))
       });
     }
   }
@@ -247,4 +248,24 @@ export function pathConsistency({matrix, waypoints, fromGrid, toGrid} = {}) {
   const consistent = Math.abs(pathLengthKm - pair.distanceKm) <= Math.max(1, pair.distanceKm * 0.02);
   return { ok: true, pathLengthKm, matrixDistanceKm: pair.distanceKm, consistent,
            scope: 'polyline length of the sampled great-circle path versus the direct matrix distance; coarse sampling under-measures slightly' };
+}
+
+
+export function reverseBearingDeg(bearingDeg) {
+  const b = Number(bearingDeg);
+  if (!Number.isFinite(b)) return NaN;
+  return (b + 180) % 360;
+}
+
+export function isAntipodal(a, b) {
+  if (!a || !b || !Number.isFinite(a.lat) || !Number.isFinite(a.lon) ||
+      !Number.isFinite(b.lat) || !Number.isFinite(b.lon)) {
+    return { ok: false, reason: 'two finite lat/lon points are required.' };
+  }
+  // half Earth circumference = pi * R = 20015.086 km; tolerance 0.5 km
+  const d = distanceBearing(a.lat, a.lon, b.lat, b.lon);
+  if (!d.ok) return { ok: false, reason: d.reason };
+  const halfEarthKm = Math.PI * 6371008.8 / 1000;
+  return { ok: true, antipodal: Math.abs(d.distanceM / 1000 - halfEarthKm) < 0.5,
+           distanceKm: Number((d.distanceM / 1000).toFixed(3)) };
 }

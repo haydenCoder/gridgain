@@ -115,3 +115,15 @@ wrong export.
 
 `npm test` runs 33 tests; the consistency guard reuses the tested core. Deterministic
 geometric references on entered grids only.
+
+## 1.0.0 back azimuths and antipodal detection
+
+Every matrix cell now carries its back azimuth (`reverseBearingDeg`) alongside the forward
+bearing, and the machine-verified pair for JN58gx-IO91wm is pinned by test (294.488
+forward / 114.488 back; the return direction computes 106.275 - on a sphere the back
+azimuth is not bearing+180 except on meridians and the equator, and the suite documents
+that explicitly). `isAntipodal` detects pairs within 0.5 km of the half-Earth circumference
+(20015.086 km) and `reverseBearingDeg` normalizes any input into 0-360.
+
+`npm test` runs 37 tests (the 33 prior plus four azimuth/antipodal tests). Deterministic
+geometric references on entered grids only - not a flight plan or propagation path.
