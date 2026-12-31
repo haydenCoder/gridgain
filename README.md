@@ -394,3 +394,12 @@ and the JSON is stable under a stringify round trip (test pinned).
 
 `npm test` runs 120 tests (the 117 prior plus three JSON tests). Deterministic geometric
 references on entered grids only.
+
+## 3.9.0 pinned azimuth JSON
+
+The azimuth table exports as real JSON with schema `gridgain.azimuth.1`: every matrix cell
+annotated with its 16-point compass label, plus the honest limitation strings. Non-array
+input is rejected and the JSON is stable under a stringify round trip (test pinned).
+
+`npm test` runs 123 tests (the 120 prior plus three JSON tests). Deterministic geometric
+references on entered grids only.

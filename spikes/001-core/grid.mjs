@@ -758,3 +758,20 @@ export function buildBoxesJson(boxes) {
     }
   };
 }
+
+
+export function buildAzimuthJson(cells) {
+  if (!Array.isArray(cells)) return { ok: false, reason: 'matrix cells are required.' };
+  return {
+    ok: true,
+    json: {
+      schema: 'gridgain.azimuth.1',
+      cells: cells.map(c => ({ ...c, compassPoint: compassPoint(c.bearingDeg) })),
+      limitations: [
+        'Deterministic geometric references on entered values.',
+        '16-point compass labels from the computed bearings.',
+        'Not a propagation path, a flight plan or an RF claim.'
+      ]
+    }
+  };
+}
