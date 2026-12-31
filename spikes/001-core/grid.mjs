@@ -539,3 +539,23 @@ export function kmToNauticalMiles(km) {
   if (!Number.isFinite(v)) return null;
   return v / 1.852;
 }
+
+
+export function bucketMatrixConsistency({matrix, buckets} = {}) {
+  if (!matrix?.ok || !Array.isArray(matrix.cells)) {
+    return { ok: false, reason: 'a matrix result is required.' };
+  }
+  if (!buckets?.ok || !Array.isArray(buckets.rows)) {
+    return { ok: false, reason: 'a buckets result is required.' };
+  }
+  const maxMatrixKm = Math.max(...matrix.cells.map(c => c.distanceKm));
+  const details = [];
+  for (const row of buckets.rows) {
+    if (row.maxDistanceKm > maxMatrixKm + 1e-9) {
+      details.push('bucket ' + row.band + ' max ' + row.maxDistanceKm.toFixed(3) +
+        ' km exceeds the matrix maximum ' + maxMatrixKm.toFixed(3) + ' km');
+    }
+  }
+  return { ok: true, violations: details.length, consistent: details.length === 0, details,
+           scope: 'bucket max distances versus the matrix maximum on the entered grids' };
+}

@@ -253,3 +253,12 @@ non-finite input with null. The JN58gx-IO91wm pair is machine-pinned at 436.531 
 
 `npm test` runs 81 tests (the 78 prior plus three conversion tests). Deterministic
 geometric references on entered grids only.
+
+## 2.4.0 bucket/matrix consistency check
+
+`bucketMatrixConsistency` verifies that every bucket row's maximum distance does not exceed
+the matrix maximum for the entered grids, reporting the violation count and details. Failed
+sub-results propagate their rejection.
+
+`npm test` runs 84 tests (the 81 prior plus three consistency tests). Deterministic
+geometric references on entered grids only.
