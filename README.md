@@ -217,3 +217,12 @@ rejected without coercion.
 
 `npm test` runs 69 tests (the 66 prior plus three CSV tests). Deterministic geometric
 references on entered grids only.
+
+## 2.0.0 pinned clusters JSON
+
+The clusters export as real JSON with schema `gridgain.clusters.1`: the grouped clusters,
+their members and the honest limitation strings. A failed clusters result rejects the
+whole export, and the JSON is stable under a stringify round trip (test pinned).
+
+`npm test` runs 72 tests (the 69 prior plus three JSON tests). Deterministic geometric
+references on entered grids only.

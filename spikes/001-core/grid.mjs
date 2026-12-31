@@ -464,3 +464,20 @@ export function serializeClustersCsv(clusters) {
   }
   return lines.join('\n') + '\n';
 }
+
+
+export function buildClustersJson(clusters) {
+  if (!clusters?.ok) return { ok: false, reason: 'clusters result failed: ' + (clusters?.reason || 'missing') };
+  return {
+    ok: true,
+    json: {
+      schema: 'gridgain.clusters.1',
+      clusters: clusters.clusters,
+      limitations: [
+        'Deterministic geometric references on entered values.',
+        'Clusters group case-insensitive 4-character square prefixes.',
+        'No RF, location lookup or authorization claim.'
+      ]
+    }
+  };
+}
