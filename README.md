@@ -106,3 +106,12 @@ coercion.
 
 `npm test` runs 33 tests (the 30 prior plus three consistency tests). Deterministic
 geometric references on entered grids only.
+
+## 0.9.0 waypoint consistency guard
+
+The page now self-checks the waypoint path against the matrix on every calculation: an
+inconsistency beyond the tolerance surfaces as an explicit error instead of a silently
+wrong export.
+
+`npm test` runs 33 tests; the consistency guard reuses the tested core. Deterministic
+geometric references on entered grids only.

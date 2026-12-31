@@ -1,4 +1,4 @@
-import { gridToLatLon, distanceBearing, gridBox, bucketContacts, serializeBucketsCsv, gridMatrix, serializeMatrixCsv, buildAnalysisJson, boxesForGrids, serializeBoxesCsv, greatCircleWaypoints } from './spikes/001-core/grid.mjs';
+import { gridToLatLon, distanceBearing, gridBox, bucketContacts, serializeBucketsCsv, gridMatrix, serializeMatrixCsv, buildAnalysisJson, boxesForGrids, serializeBoxesCsv, greatCircleWaypoints, pathConsistency } from './spikes/001-core/grid.mjs';
 
 const $ = id => document.getElementById(id);
 
@@ -118,6 +118,13 @@ $('matrix-calc').addEventListener('click', () => {
     $('export-json').disabled = false;
   }
   const wp = greatCircleWaypoints({ fromGrid: grids[0], toGrid: grids[grids.length - 1], steps: 8 });
+  if (wp.ok) {
+    const consistency = pathConsistency({ matrix: result, waypoints: wp, fromGrid: grids[0], toGrid: grids[grids.length - 1] });
+    if (consistency.ok && !consistency.consistent) {
+      $('error').hidden = false;
+      $('error-text').textContent = 'Waypoint path inconsistency: ' + consistency.pathLengthKm + ' km vs ' + consistency.matrixDistanceKm + ' km.';
+    }
+  }
   if (wp.ok) {
     const blob = new Blob([JSON.stringify({schema: 'gridgain.waypoints.1', ...wp}, null, 2) + '\n'], { type: 'application/json' });
     const a = document.createElement('a');
