@@ -262,3 +262,12 @@ sub-results propagate their rejection.
 
 `npm test` runs 84 tests (the 81 prior plus three consistency tests). Deterministic
 geometric references on entered grids only.
+
+## 2.5.0 pinned antipodal JSON
+
+The antipodal annotation exports as real JSON with schema `gridgain.antipodal.1`: the pair
+count, the annotated cells and the honest limitation strings. A failed annotation rejects
+the whole export, and the JSON is stable under a stringify round trip (test pinned).
+
+`npm test` runs 87 tests (the 84 prior plus three JSON tests). Deterministic geometric
+references on entered grids only.

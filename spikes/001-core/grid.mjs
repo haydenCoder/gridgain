@@ -559,3 +559,21 @@ export function bucketMatrixConsistency({matrix, buckets} = {}) {
   return { ok: true, violations: details.length, consistent: details.length === 0, details,
            scope: 'bucket max distances versus the matrix maximum on the entered grids' };
 }
+
+
+export function buildAntipodalJson(marked) {
+  if (!marked?.ok) return { ok: false, reason: 'annotation failed: ' + (marked?.reason || 'missing') };
+  return {
+    ok: true,
+    json: {
+      schema: 'gridgain.antipodal.1',
+      antipodalCount: marked.antipodalCount,
+      cells: marked.cells,
+      limitations: [
+        'Deterministic geometric references on entered values.',
+        'Antipodal means within 0.5 km of the half-Earth circumference on a mean-Earth sphere.',
+        'No RF, location lookup or authorization claim.'
+      ]
+    }
+  };
+}
