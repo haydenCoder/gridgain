@@ -327,3 +327,13 @@ is 17.387 deg elevation). Invalid grids, dates or minutes are rejected without c
 
 `npm test` runs 99 tests (the 97 prior plus two wrapper tests). Deterministic solar
 references on entered values.
+
+## 3.2.0 day length
+
+`dayLengthMinutes` reports the sunset-minus-sunrise minute difference for a normal solar
+state and null for polar day/night; `gridDayLength` wraps it for a grid string
+(machine-pinned: JN58gx on 2027-01-01 is 486 minutes). Invalid shapes are rejected without
+coercion.
+
+`npm test` runs 103 tests (the 99 prior plus four day-length tests). Deterministic solar
+references on entered values.

@@ -633,3 +633,27 @@ export function gridSolarElevation(grid, utcDate, utcMinutes) {
   if (!c.ok) return { ok: false, reason: 'invalid grid: ' + c.reason };
   return solarPosition({ lat: c.lat, lon: c.lon, utcDate, utcMinutes });
 }
+
+
+export function dayLengthMinutes(result) {
+  const { sunriseMinutes, sunsetMinutes, state } = result || {};
+  if (!state || typeof state !== 'string') {
+    return { ok: false, reason: 'a sunrise/sunset result state is required.' };
+  }
+  if (state !== 'normal') {
+    return { ok: true, dayLengthMinutes: null, state,
+             scope: 'polar states have no bounded day length' };
+  }
+  if (!Number.isInteger(sunriseMinutes) || !Number.isInteger(sunsetMinutes) ||
+      sunsetMinutes <= sunriseMinutes) {
+    return { ok: false, reason: 'a normal state needs integer sunrise/sunset minutes with sunset after sunrise.' };
+  }
+  return { ok: true, dayLengthMinutes: sunsetMinutes - sunriseMinutes,
+           scope: 'day length as the sunset-minus-sunrise minute difference' };
+}
+
+export function gridDayLength(grid, utcDate) {
+  const sun = gridSunriseSunset(grid, utcDate);
+  if (!sun.ok) return sun;
+  return dayLengthMinutes(sun);
+}
