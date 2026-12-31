@@ -618,3 +618,11 @@ export function gridSunriseSunset(grid, utcDate) {
   if (!c.ok) return { ok: false, reason: 'invalid grid: ' + c.reason };
   return sunriseSunsetMinutes({ lat: c.lat, lon: c.lon, utcDate });
 }
+
+
+export function serializeAzimuthCsv(cells) {
+  if (!Array.isArray(cells)) throw new TypeError('matrix cells are required.');
+  const header = 'from_grid,to_grid,bearing_deg,compass_point';
+  const lines = cells.map(c => [c.from, c.to, c.bearingDeg.toFixed(3), compassPoint(c.bearingDeg)].join(','));
+  return header + '\n' + lines.join('\n') + (lines.length ? '\n' : '');
+}

@@ -308,3 +308,13 @@ the tested core without new math.
 
 `npm test` runs 94 tests; the panel reuses the tested 2.8.0 wrapper. Deterministic solar
 references on entered values.
+
+## 3.0.0 azimuth CSV export
+
+`serializeAzimuthCsv` emits the fixed-header `from_grid,to_grid,bearing_deg,compass_point`
+table with a 16-point rose label per ordered pair (machine-pinned: JN58gx to IO91wm is
+WNW at 294.488 deg). Empty cells give header only; non-array input is rejected without
+coercion.
+
+`npm test` runs 97 tests (the 94 prior plus three CSV tests). Deterministic geometric
+references on entered grids only.
