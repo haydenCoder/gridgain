@@ -418,3 +418,16 @@ export function gridPrecisionMatches(gridA, gridB) {
   if (B.length < A.length && A.startsWith(B)) return { ok: true, matches: true, relationship: 'contained-by' };
   return { ok: true, matches: false, relationship: 'none' };
 }
+
+
+export function gridCellAreaKm2(grid) {
+  const b = gridBox(grid);
+  if (!b.ok) return { ok: false, reason: 'invalid grid: ' + b.reason };
+  const R = 6371.0088; // km
+  const rad = Math.PI / 180;
+  const lonRad = (b.maxLon - b.minLon) * rad;
+  const sinDiff = Math.sin(b.maxLat * rad) - Math.sin(b.minLat * rad);
+  const area = R * R * lonRad * sinDiff;
+  return { ok: true, areaKm2: Number(area.toFixed(3)),
+           scope: 'exact spherical-trapezoid area of the entered grid cell on a mean-Earth sphere' };
+}

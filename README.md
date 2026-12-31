@@ -190,3 +190,12 @@ grids rejected without coercion.
 
 `npm test` runs 58 tests (the 54 prior plus four precision tests). Deterministic geometric
 references on entered grids only.
+
+## 1.7.0 grid cell area
+
+`gridCellAreaKm2` computes the exact spherical-trapezoid area of an entered grid cell on
+the mean-Earth sphere (machine-pinned: AF00 is 19081.024 km2, AR00 at 80-90N is 4081.36
+km2, JN58gx is 28.178 km2). Invalid grids are rejected without coercion.
+
+`npm test` runs 62 tests (the 58 prior plus four area tests). Deterministic geometric
+references on entered grids only.
