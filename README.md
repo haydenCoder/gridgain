@@ -1,6 +1,6 @@
 # Gridgain
 
-Research prototype 0.2.0. Core tests run with deterministic fixtures; the browser page is a
+Research prototype 4.1.0. Core tests run with deterministic fixtures; the browser page is a
 static app. This is not a propagation prediction, a location lookup, an operating
 authorization, or a completed ten-hour claim.
 
@@ -413,3 +413,14 @@ stringify round trip (test pinned).
 
 `npm test` runs 126 tests (the 123 prior plus three JSON tests). Deterministic geometric
 references on entered grids only.
+
+## 4.1.0 deployment and page-structure tests
+
+New page-level tests pin that the deploy workflow runs the test suite and publishes the
+whole repository to Pages, that the page mounts every feature panel
+(buckets, matrix, sun), and that the README states the same prototype version as
+`package.json` — a real catch: the README still said 0.2.0 while the package was at 4.0.0,
+now synchronized.
+
+`npm test` runs 128 tests (the 126 prior plus two deploy/page tests). Deterministic
+geometric references on entered grids only.
