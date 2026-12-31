@@ -176,3 +176,41 @@ export function serializeBoxesCsv(boxes) {
     b.minLon.toFixed(6), b.maxLon.toFixed(6)].join(','));
   return header + '\n' + lines.join('\n') + (lines.length ? '\n' : '');
 }
+
+
+const EARTH_RADIUS_M = 6371008.8;
+const DEG = Math.PI / 180;
+
+export function greatCircleWaypoints({fromGrid, toGrid, steps = 8} = {}) {
+  if (!Number.isInteger(steps) || steps < 1 || steps > 64) {
+    return { ok: false, reason: 'steps must be an integer between 1 and 64.' };
+  }
+  const a = gridToLatLon(fromGrid);
+  if (!a.ok) return { ok: false, reason: 'invalid fromGrid: ' + a.reason };
+  const b = gridToLatLon(toGrid);
+  if (!b.ok) return { ok: false, reason: 'invalid toGrid: ' + b.reason };
+  const lat1 = a.lat * DEG, lon1 = a.lon * DEG;
+  const lat2 = b.lat * DEG, lon2 = b.lon * DEG;
+  // central angle
+  const cosD = Math.sin(lat1) * Math.sin(lat2) + Math.cos(lat1) * Math.cos(lat2) * Math.cos(lon2 - lon1);
+  const d = Math.acos(Math.min(1, Math.max(-1, cosD)));
+  const waypoints = [];
+  for (let i = 0; i <= steps; i += 1) {
+    const f = i / steps;
+    if (d < 1e-12) {
+      waypoints.push({ fraction: f, lat: a.lat, lon: a.lon });
+      continue;
+    }
+    const A = Math.sin((1 - f) * d) / Math.sin(d);
+    const B = Math.sin(f * d) / Math.sin(d);
+    const x = A * Math.cos(lat1) * Math.cos(lon1) + B * Math.cos(lat2) * Math.cos(lon2);
+    const y = A * Math.cos(lat1) * Math.sin(lon1) + B * Math.cos(lat2) * Math.sin(lon2);
+    const z = A * Math.sin(lat1) + B * Math.sin(lat2);
+    const lat = Math.atan2(z, Math.sqrt(x * x + y * y)) / DEG;
+    const lon = Math.atan2(y, x) / DEG;
+    waypoints.push({ fraction: f, lat: Number(lat.toFixed(6)), lon: Number(lon.toFixed(6)) });
+  }
+  return { ok: true, waypoints, steps,
+           fromGrid: String(fromGrid), toGrid: String(toGrid),
+           scope: 'great-circle interpolation between the two entered grid centers on a mean-Earth sphere; not a flight plan or propagation path' };
+}

@@ -74,3 +74,15 @@ without coercion.
 `npm test` runs 23 tests (the 19 prior plus four boxes tests: exact margins, invalid-grid
 rejection, the CSV contract and empty/non-array rejection). Deterministic geometric
 references on entered grids only.
+
+## 0.6.0 great-circle waypoints
+
+A bounded waypoint export joins the matrix download: the great-circle path between the
+first and last entered grid center is sampled at up to 65 machine-computed fractions
+(spherical linear interpolation on the mean-Earth sphere), saved as
+`gridgain-waypoints.json` with schema `gridgain.waypoints.1` and the honest scope string.
+Steps must be an integer between 1 and 64; invalid grids reject without coercion.
+
+`npm test` runs 27 tests (the 23 prior plus four waypoint tests: exact endpoints, the
+machine-pinned midpoint, bounded steps and invalid-grid rejection). Deterministic geometric
+references on entered grids only - not a flight plan or propagation path.
