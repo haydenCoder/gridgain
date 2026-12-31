@@ -299,3 +299,12 @@ sunset 921). Invalid grids or dates are rejected without coercion.
 
 `npm test` runs 94 tests (the 92 prior plus two wrapper tests). Deterministic solar
 references on entered values.
+
+## 2.9.0 sunrise/sunset panel
+
+The page shows the low-precision sunrise/sunset for the first entered grid on the current
+UTC date, with polar day/night reported as states rather than fake times. The panel reuses
+the tested core without new math.
+
+`npm test` runs 94 tests; the panel reuses the tested 2.8.0 wrapper. Deterministic solar
+references on entered values.

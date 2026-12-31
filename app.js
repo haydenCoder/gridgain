@@ -1,4 +1,4 @@
-import { gridToLatLon, distanceBearing, gridBox, bucketContacts, serializeBucketsCsv, gridMatrix, serializeMatrixCsv, buildAnalysisJson, boxesForGrids, serializeBoxesCsv, greatCircleWaypoints, pathConsistency } from './spikes/001-core/grid.mjs';
+import { gridToLatLon, distanceBearing, gridBox, bucketContacts, serializeBucketsCsv, gridMatrix, serializeMatrixCsv, buildAnalysisJson, boxesForGrids, serializeBoxesCsv, greatCircleWaypoints, pathConsistency, gridSunriseSunset } from './spikes/001-core/grid.mjs';
 
 const $ = id => document.getElementById(id);
 
@@ -132,6 +132,15 @@ $('matrix-calc').addEventListener('click', () => {
     a.download = 'gridgain-waypoints.json';
     a.click();
     URL.revokeObjectURL(a.href);
+  }
+  const sun = gridSunriseSunset(grids[0], new Date().toISOString().slice(0, 10));
+  if (sun.ok) {
+    $('sun-panel').hidden = false;
+    $('sunrise').textContent = sun.sunriseMinutes === null ? '(none)' :
+      String(Math.floor(sun.sunriseMinutes / 60)).padStart(2, '0') + ':' + String(sun.sunriseMinutes % 60).padStart(2, '0');
+    $('sunset').textContent = sun.sunsetMinutes === null ? '(none)' :
+      String(Math.floor(sun.sunsetMinutes / 60)).padStart(2, '0') + ':' + String(sun.sunsetMinutes % 60).padStart(2, '0');
+    $('sun-state').textContent = sun.state;
   }
   const boxes = boxesForGrids(grids);
   if (boxes.ok) {

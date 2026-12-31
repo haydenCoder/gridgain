@@ -72,6 +72,16 @@ or operating authorization.</p>
   <p class="note">Mean-Earth great-circle references between entered grid centers. Not a
   propagation prediction or a route plan.</p>
 </section>
+
+<section class="panel" id="sun-panel" hidden>
+  <h2>Sunrise and sunset</h2>
+  <p>Low-precision solar horizon crossings for the first entered grid on today's date.
+  Polar day and polar night are reported explicitly instead of fake times.</p>
+  <div class="row"><span>Sunrise (UTC)</span><output id="sunrise"></output></div>
+  <div class="row"><span>Sunset (UTC)</span><output id="sunset"></output></div>
+  <div class="row"><span>State</span><output id="sun-state"></output></div>
+  <p class="note">No refraction or equation of time; not an operating authorization.</p>
+</section>
 <section class="panel" id="error" hidden>
   <p id="error-text" class="error"></p>
 </section>
