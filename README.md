@@ -318,3 +318,12 @@ coercion.
 
 `npm test` runs 97 tests (the 94 prior plus three CSV tests). Deterministic geometric
 references on entered grids only.
+
+## 3.1.0 grid-string solar elevation
+
+`gridSolarElevation` accepts a grid string directly and returns the same low-precision
+solar result as the raw-coordinate core (machine-pinned: JN58gx at noon UTC on 2027-01-01
+is 17.387 deg elevation). Invalid grids, dates or minutes are rejected without coercion.
+
+`npm test` runs 99 tests (the 97 prior plus two wrapper tests). Deterministic solar
+references on entered values.

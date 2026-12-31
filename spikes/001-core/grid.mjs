@@ -626,3 +626,10 @@ export function serializeAzimuthCsv(cells) {
   const lines = cells.map(c => [c.from, c.to, c.bearingDeg.toFixed(3), compassPoint(c.bearingDeg)].join(','));
   return header + '\n' + lines.join('\n') + (lines.length ? '\n' : '');
 }
+
+
+export function gridSolarElevation(grid, utcDate, utcMinutes) {
+  const c = gridToLatLon(grid);
+  if (!c.ok) return { ok: false, reason: 'invalid grid: ' + c.reason };
+  return solarPosition({ lat: c.lat, lon: c.lon, utcDate, utcMinutes });
+}
