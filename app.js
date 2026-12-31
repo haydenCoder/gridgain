@@ -1,4 +1,4 @@
-import { gridToLatLon, distanceBearing, gridBox, bucketContacts, serializeBucketsCsv, gridMatrix, serializeMatrixCsv } from './spikes/001-core/grid.mjs';
+import { gridToLatLon, distanceBearing, gridBox, bucketContacts, serializeBucketsCsv, gridMatrix, serializeMatrixCsv, buildAnalysisJson } from './spikes/001-core/grid.mjs';
 
 const $ = id => document.getElementById(id);
 
@@ -87,6 +87,7 @@ $('bucket-csv').addEventListener('click', () => {
 
 
 let matrixCells = [];
+let lastJson = null;
 
 $('matrix-calc').addEventListener('click', () => {
   const grids = $('matrix-input').value.split('\n').map(s => s.trim()).filter(Boolean);
@@ -111,6 +112,11 @@ $('matrix-calc').addEventListener('click', () => {
   }
   $('matrix-table').hidden = false;
   $('matrix-csv').disabled = false;
+  const analysis = buildAnalysisJson({ grids, matrix: result, buckets: bucketContacts(parseContacts()) });
+  if (analysis.ok) {
+    lastJson = analysis.json;
+    $('export-json').disabled = false;
+  }
 });
 
 $('matrix-csv').addEventListener('click', () => {
@@ -119,6 +125,17 @@ $('matrix-csv').addEventListener('click', () => {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'gridgain-distance-matrix.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+
+$('export-json').addEventListener('click', () => {
+  if (!lastJson) return;
+  const blob = new Blob([JSON.stringify(lastJson, null, 2) + '\n'], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'gridgain-analysis.json';
   a.click();
   URL.revokeObjectURL(a.href);
 });

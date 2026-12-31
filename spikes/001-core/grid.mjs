@@ -131,3 +131,26 @@ export function serializeMatrixCsv(cells) {
   const lines = cells.map(c => [c.from, c.to, c.distanceKm.toFixed(3), c.bearingDeg.toFixed(3)].join(','));
   return header + '\n' + lines.join('\n') + (lines.length ? '\n' : '');
 }
+
+
+export function buildAnalysisJson({grids, matrix, buckets} = {}) {
+  if (!Array.isArray(grids) || grids.length === 0) {
+    return { ok: false, reason: 'grids must be a non-empty array.' };
+  }
+  if (!matrix?.ok) return { ok: false, reason: 'matrix result failed: ' + (matrix?.reason || 'missing') };
+  if (!buckets?.ok) return { ok: false, reason: 'buckets result failed: ' + (buckets?.reason || 'missing') };
+  return {
+    ok: true,
+    json: {
+      schema: 'gridgain.prototype.4',
+      grids,
+      matrix: { cells: matrix.cells },
+      buckets: { rows: buckets.rows, skipped: buckets.skipped },
+      limitations: [
+        'Deterministic geometric calculations on entered values.',
+        'Mean-Earth great-circle references, not a propagation prediction or route plan.',
+        'Grid centers, not station locations; no RF, location lookup or authorization claim.'
+      ]
+    }
+  };
+}

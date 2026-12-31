@@ -51,3 +51,15 @@ diagonal is exactly zero.
 the machine-pinned JN58gx-IO91wm pair value, invalid-grid rejection, the CSV contract and
 single-grid/empty input handling). Deterministic geometric references on entered grids only
 - not a propagation prediction or route plan.
+
+## 0.4.0 pinned analysis JSON export
+
+The page gains a real `gridgain-analysis.json` download with schema `gridgain.prototype.4`:
+the entered grids, the full matrix cells, the bucket rows with their skipped count, and the
+honest limitation strings. A failed matrix or bucket result rejects the whole export rather
+than embedding partial data, and the JSON is stable under a stringify round trip (test
+pinned).
+
+`npm test` runs 19 tests (the 16 prior plus three JSON tests: schema and content, failure
+propagation, and round-trip stability). Deterministic geometric references on entered
+grids only.
