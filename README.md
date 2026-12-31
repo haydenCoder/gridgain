@@ -244,3 +244,12 @@ non-finite numbers with an explicit `(invalid)` marker.
 
 `npm test` runs 78 tests (the 75 prior plus three compass tests). Deterministic geometric
 references on entered grids only.
+
+## 2.3.0 nautical miles in the matrix
+
+Every matrix cell now carries `distanceNm` (kilometres divided by the exact 1.852 km/NM
+definition), with a tested standalone `kmToNauticalMiles` conversion that rejects
+non-finite input with null. The JN58gx-IO91wm pair is machine-pinned at 436.531 NM.
+
+`npm test` runs 81 tests (the 78 prior plus three conversion tests). Deterministic
+geometric references on entered grids only.

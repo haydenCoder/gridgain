@@ -123,10 +123,12 @@ export function gridMatrix(grids) {
   for (const a of decoded) {
     for (const b of decoded) {
       const d = distanceBearing(a.lat, a.lon, b.lat, b.lon);
+      const distanceKm = Number((d.distanceM / 1000).toFixed(3));
       cells.push({
         from: a.text,
         to: b.text,
-        distanceKm: Number((d.distanceM / 1000).toFixed(3)),
+        distanceKm,
+        distanceNm: Number((distanceKm / 1.852).toFixed(3)),
         bearingDeg: Number(d.bearingDeg.toFixed(3)),
         reverseBearingDeg: Number(((d.bearingDeg + 180) % 360).toFixed(3))
       });
@@ -529,4 +531,11 @@ export function compassPoint(bearingDeg) {
   const normalized = ((b % 360) + 360) % 360;
   const index = Math.round(normalized / 22.5) % 16;
   return COMPASS_16[index];
+}
+
+
+export function kmToNauticalMiles(km) {
+  const v = Number(km);
+  if (!Number.isFinite(v)) return null;
+  return v / 1.852;
 }
