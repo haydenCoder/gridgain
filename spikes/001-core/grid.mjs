@@ -657,3 +657,22 @@ export function gridDayLength(grid, utcDate) {
   if (!sun.ok) return sun;
   return dayLengthMinutes(sun);
 }
+
+
+export function clusterNoonElevations(clusters, utcDate) {
+  if (!clusters?.ok || !Array.isArray(clusters.clusters)) {
+    return { ok: false, reason: 'a clusters result is required.' };
+  }
+  if (typeof utcDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(utcDate)) {
+    return { ok: false, reason: 'utcDate must be YYYY-MM-DD.' };
+  }
+  const rows = [];
+  for (const c of clusters.clusters) {
+    const first = c.members[0];
+    const e = gridSolarElevation(first, utcDate, 720);
+    if (!e.ok) return { ok: false, reason: 'elevation for ' + first + ' failed: ' + e.reason };
+    rows.push({ square: c.square, grid: first, elevationDeg: e.solarElevationDeg });
+  }
+  return { ok: true, rows, utcDate,
+           scope: 'noon-UTC solar elevation of the first member grid of each cluster' };
+}

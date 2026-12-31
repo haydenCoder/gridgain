@@ -337,3 +337,12 @@ coercion.
 
 `npm test` runs 103 tests (the 99 prior plus four day-length tests). Deterministic solar
 references on entered values.
+
+## 3.3.0 cluster noon elevations
+
+`clusterNoonElevations` reports the noon-UTC low-precision solar elevation of each
+cluster's first member grid (machine-pinned: JN58gx at 17.387 deg on 2027-01-01). Failed
+clusters or dates propagate their rejection.
+
+`npm test` runs 105 tests (the 103 prior plus two cluster-noon tests). Deterministic solar
+references on entered values.
