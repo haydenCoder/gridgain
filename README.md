@@ -271,3 +271,12 @@ the whole export, and the JSON is stable under a stringify round trip (test pinn
 
 `npm test` runs 87 tests (the 84 prior plus three JSON tests). Deterministic geometric
 references on entered grids only.
+
+## 2.6.0 resolution labels
+
+`gridResolutionLabel` reports the resolution of a validated grid string: `field+square` for
+4 characters, `field+square+subsquare` for 6; the bounded parser rejects anything else
+(including 8-character extended grids) with its normal reason.
+
+`npm test` runs 89 tests (the 87 prior plus two resolution tests). Deterministic geometric
+references on entered grids only.

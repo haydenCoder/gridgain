@@ -577,3 +577,13 @@ export function buildAntipodalJson(marked) {
     }
   };
 }
+
+
+export function gridResolutionLabel(grid) {
+  const d = gridToLatLon(grid);
+  if (!d.ok) return { ok: false, reason: 'invalid grid: ' + d.reason };
+  const len = String(grid).trim().length;
+  const label = len === 4 ? 'field+square' : len === 6 ? 'field+square+subsquare' : 'extended (8 char)';
+  return { ok: true, label, charLength: len,
+           scope: 'resolution label from the validated grid string length' };
+}
