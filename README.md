@@ -290,3 +290,12 @@ sub-results propagate without coercion, and the JSON is stable under a stringify
 
 `npm test` runs 92 tests (the 89 prior plus three full-analysis tests). Deterministic
 geometric references on entered grids only.
+
+## 2.8.0 grid-string sunrise/sunset
+
+`gridSunriseSunset` accepts a grid string directly and returns the same bounded sunrise/
+sunset result as the raw-coordinate core (machine-pinned: JN58gx on 2027-01-01 sunrise 435,
+sunset 921). Invalid grids or dates are rejected without coercion.
+
+`npm test` runs 94 tests (the 92 prior plus two wrapper tests). Deterministic solar
+references on entered values.

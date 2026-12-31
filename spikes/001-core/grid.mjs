@@ -611,3 +611,10 @@ export function buildFullAnalysisJson({grids, marked, buckets} = {}) {
     }
   };
 }
+
+
+export function gridSunriseSunset(grid, utcDate) {
+  const c = gridToLatLon(grid);
+  if (!c.ok) return { ok: false, reason: 'invalid grid: ' + c.reason };
+  return sunriseSunsetMinutes({ lat: c.lat, lon: c.lon, utcDate });
+}
