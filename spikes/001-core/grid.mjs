@@ -515,3 +515,18 @@ export function markAntipodalPairs(matrix) {
   return { ok: true, cells, antipodalCount,
            scope: 'antipodal annotation on matrix cells within 0.5 km of the half-Earth circumference' };
 }
+
+
+const COMPASS_16 = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
+                    'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+
+export function compassPoint(bearingDeg) {
+  if (bearingDeg === null || bearingDeg === undefined || typeof bearingDeg === 'boolean') {
+    return '(invalid)';
+  }
+  const b = Number(bearingDeg);
+  if (!Number.isFinite(b)) return '(invalid)';
+  const normalized = ((b % 360) + 360) % 360;
+  const index = Math.round(normalized / 22.5) % 16;
+  return COMPASS_16[index];
+}

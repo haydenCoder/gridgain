@@ -235,3 +235,12 @@ matrix propagates its rejection.
 
 `npm test` runs 75 tests (the 72 prior plus three annotation tests). Deterministic
 geometric references on entered grids only.
+
+## 2.2.0 compass point labels
+
+`compassPoint` renders any bearing onto the 16-point compass rose (N through NNW),
+normalizing negative and over-360 values first and rejecting null, undefined, booleans and
+non-finite numbers with an explicit `(invalid)` marker.
+
+`npm test` runs 78 tests (the 75 prior plus three compass tests). Deterministic geometric
+references on entered grids only.
