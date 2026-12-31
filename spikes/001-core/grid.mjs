@@ -214,3 +214,13 @@ export function greatCircleWaypoints({fromGrid, toGrid, steps = 8} = {}) {
            fromGrid: String(fromGrid), toGrid: String(toGrid),
            scope: 'great-circle interpolation between the two entered grid centers on a mean-Earth sphere; not a flight plan or propagation path' };
 }
+
+
+export function serializeWaypointsCsv(waypoints) {
+  if (!Array.isArray(waypoints)) throw new TypeError('waypoints are required.');
+  const header = 'fraction,lat_deg,lon_deg';
+  const lines = waypoints.map(w => [
+    w.fraction.toFixed(6), w.lat.toFixed(6), w.lon.toFixed(6)
+  ].join(','));
+  return header + '\n' + lines.join('\n') + (lines.length ? '\n' : '');
+}

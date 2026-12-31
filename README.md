@@ -86,3 +86,12 @@ Steps must be an integer between 1 and 64; invalid grids reject without coercion
 `npm test` runs 27 tests (the 23 prior plus four waypoint tests: exact endpoints, the
 machine-pinned midpoint, bounded steps and invalid-grid rejection). Deterministic geometric
 references on entered grids only - not a flight plan or propagation path.
+
+## 0.7.0 waypoint CSV export
+
+The waypoint export also ships as a real `gridgain-waypoints.csv` with the fixed header
+`fraction,lat_deg,lon_deg`, one row per sampled fraction with exact `i/steps` decimals and
+deterministic ordering. Wrong shapes are rejected without coercion.
+
+`npm test` runs 30 tests (the 27 prior plus three CSV tests). Deterministic geometric
+references on entered grids only.
