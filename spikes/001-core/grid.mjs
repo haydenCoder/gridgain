@@ -451,3 +451,16 @@ export function clusterGrids(grids) {
   return { ok: true, clusters: rows,
            scope: 'grids grouped by their 4-character square prefix, case-insensitive' };
 }
+
+
+export function serializeClustersCsv(clusters) {
+  if (!Array.isArray(clusters)) throw new TypeError('clusters are required.');
+  const header = 'square,grid';
+  const lines = [header];
+  for (const c of clusters) {
+    for (const member of c.members) {
+      lines.push(c.square + ',' + member);
+    }
+  }
+  return lines.join('\n') + '\n';
+}

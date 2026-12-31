@@ -208,3 +208,12 @@ set are rejected without coercion.
 
 `npm test` runs 66 tests (the 62 prior plus four cluster tests). Deterministic geometric
 references on entered grids only.
+
+## 1.9.0 clusters CSV export
+
+`serializeClustersCsv` emits the fixed-header `square,grid` table with one row per cluster
+member, in cluster and entry order. Empty clusters give header only; non-array input is
+rejected without coercion.
+
+`npm test` runs 69 tests (the 66 prior plus three CSV tests). Deterministic geometric
+references on entered grids only.
