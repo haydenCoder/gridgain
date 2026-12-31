@@ -298,3 +298,43 @@ export function gridBoxesOverlap(gridA, gridB) {
   return { ok: true, overlap, touchOnly,
            scope: 'closed-rectangle overlap of the two grid cells including shared edges' };
 }
+
+
+const SOLAR_APPROX = 'day/night from a low-precision solar declination cosine by day of year with the 15 deg/hour UTC hour angle plus the station longitude; no refraction, equation-of-time or altitude correction';
+
+export function solarPosition({lat, lon, utcDate, utcMinutes} = {}) {
+  if (!Number.isFinite(lat) || Math.abs(lat) > 90) {
+    return { ok: false, reason: 'lat must be finite within plus/minus 90.' };
+  }
+  if (!Number.isFinite(lon) || Math.abs(lon) > 180) {
+    return { ok: false, reason: 'lon must be finite within plus/minus 180.' };
+  }
+  if (typeof utcDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(utcDate)) {
+    return { ok: false, reason: 'utcDate must be YYYY-MM-DD.' };
+  }
+  if (!Number.isInteger(utcMinutes) || utcMinutes < 0 || utcMinutes >= 1440) {
+    return { ok: false, reason: 'utcMinutes must be an integer between 0 and 1439.' };
+  }
+  // day of year
+  const [y, m, d] = utcDate.split('-').map(Number);
+  const start = Date.UTC(y, 0, 1);
+  const thisDate = Date.UTC(y, m - 1, d);
+  const dayOfYear = Math.round((thisDate - start) / 86400000) + 1;
+  // low-precision declination: -23.44 * cos(360/365 * (dayOfYear + 10))
+  const declinationDeg = -23.44 * Math.cos(2 * Math.PI / 365 * (dayOfYear + 10));
+  const hourFloat = utcMinutes / 60;
+  const hourAngleDeg = 15 * (hourFloat - 12) + lon;
+  const rad = Math.PI / 180;
+  const sinAlt = Math.sin(lat * rad) * Math.sin(declinationDeg * rad) +
+                 Math.cos(lat * rad) * Math.cos(declinationDeg * rad) * Math.cos(hourAngleDeg * rad);
+  const elevationDeg = Math.asin(Math.max(-1, Math.min(1, sinAlt))) / rad;
+  const cosAz = (Math.sin(declinationDeg * rad) - Math.sin(lat * rad) * sinAlt) /
+                (Math.cos(lat * rad) * Math.cos(Math.asin(Math.max(-1, Math.min(1, sinAlt)))));
+  let azimuthDeg = Math.acos(Math.max(-1, Math.min(1, cosAz))) / rad;
+  if (hourAngleDeg > 0) azimuthDeg = 360 - azimuthDeg;
+  return { ok: true, solarElevationDeg: Number(elevationDeg.toFixed(3)),
+           solarAzimuthDeg: Number(azimuthDeg.toFixed(3)),
+           declinationDeg: Number(declinationDeg.toFixed(3)),
+           method: SOLAR_APPROX,
+           scope: 'low-precision solar elevation/azimuth reference at the entered point and minute' };
+}

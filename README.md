@@ -148,3 +148,14 @@ both the overlap and touch semantics. Invalid grids are rejected without coercio
 `npm test` runs 44 tests (the 40 prior plus four overlap tests: edge-sharing cells, distant
 grids, identical grids and invalid-grid rejection). Deterministic geometric references on
 entered grids only.
+
+## 1.3.0 low-precision solar position
+
+`solarPosition` reports the solar elevation, azimuth and declination at an entered point
+and minute with the same low-precision model family as the skedline planner (declination
+cosine by day of year, 15 deg/hour UTC hour angle, no refraction or equation of time).
+Machine-pinned fixtures: near-zenith at the equator on the 2027 equinox (89.092 deg
+elevation, azimuth due south), a low winter sun at 50 N, and bounded input validation.
+
+`npm test` runs 47 tests (the 44 prior plus three solar tests). Deterministic solar
+references on entered values - not a propagation forecast or an operating authorization.
